@@ -1,0 +1,15 @@
+[Unit]
+Description=DNA Academy WhatsApp Bot (FastAPI)
+After=network.target
+
+[Service]
+Type=simple
+User=vickry
+WorkingDirectory=/opt/dna-corp-bot
+EnvironmentFile=/opt/dna-corp-bot/config/academy.env
+ExecStart=/opt/dna-corp-bot/.venv/bin/uvicorn bots.academy.main:app --host 127.0.0.1 --port 8002
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

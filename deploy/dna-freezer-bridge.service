@@ -1,0 +1,16 @@
+[Unit]
+Description=DNA Freezer WA Bridge (Baileys/Node)
+After=network.target
+
+[Service]
+Type=simple
+User=vickry
+WorkingDirectory=/opt/dna-corp-bot/wa_bridge
+Environment=BOT_TYPE=freezer
+Environment=BRIDGE_PORT=9001
+ExecStart=/usr/bin/node bridge.js
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

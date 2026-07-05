@@ -1,0 +1,1 @@
+"""Core engine — shared across DNA Freezer + DNA Academy bots."""

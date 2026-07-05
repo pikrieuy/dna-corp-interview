@@ -1,0 +1,15 @@
+[Unit]
+Description=DNA Freezer WhatsApp Bot (FastAPI)
+After=network.target
+
+[Service]
+Type=simple
+User=vickry
+WorkingDirectory=/opt/dna-corp-bot
+EnvironmentFile=/opt/dna-corp-bot/config/freezer.env
+ExecStart=/opt/dna-corp-bot/.venv/bin/uvicorn bots.freezer.main:app --host 127.0.0.1 --port 8001
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

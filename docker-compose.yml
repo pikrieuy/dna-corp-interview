@@ -1,0 +1,21 @@
+version: "3.9"
+services:
+  freezer:
+    build: .
+    env_file: config/freezer.env
+    ports:
+      - "8001:8001"
+    command: uvicorn bots.freezer.main:app --host 0.0.0.0 --port 8001
+    volumes:
+      - ./wa_sessions:/app/wa_sessions
+    restart: unless-stopped
+
+  academy:
+    build: .
+    env_file: config/academy.env
+    ports:
+      - "8002:8002"
+    command: uvicorn bots.academy.main:app --host 0.0.0.0 --port 8002
+    volumes:
+      - ./wa_sessions:/app/wa_sessions
+    restart: unless-stopped
